@@ -1,0 +1,44 @@
+# FASTLIO2 禾赛雷达适配配置
+# 1. 话题名称配置（保留你的话题名，无需改）
+imu_topic: /lidar_imu        # 禾赛IMU话题
+lidar_topic: /lidar_points   # 禾赛点云话题
+body_frame: hesai_lidar
+world_frame: lidar
+print_time_cost: true
+
+# 新增：IMU单位适配参数（核心！解决禾赛IMU单位问题）
+imu_acc_scale: 1.0           # 禾赛IMU加速度是m/s²，无需×10缩放
+imu_gyro_scale: 1.0          # 禾赛IMU角速度是rad/s，无需缩放
+imu_gyro_deg2rad: false      # 禾赛无需deg转rad（若实测是deg/s则改为true）
+
+# 2. 雷达滤波/分辨率参数（修正你的不合理值）
+lidar_filter_num: 20000      # 原1太小会导致点云过度稀疏，改为2万（适配禾赛高密度点云）
+lidar_min_range: 0.0         # 保留你的配置（关闭最小距离过滤）
+lidar_max_range: 150.0       # 原1500.0过大（禾赛最大测距≈200m），改为150更合理
+scan_resolution: 0.2         # 保留你的配置（适配禾赛点云密度）
+map_resolution: 0.4          # 保留你的配置（同步调整地图分辨率）
+
+# 3. 核心算法参数（保留你的配置，仅微调不合理值）
+cube_len: 300
+det_range: 60
+move_thresh: 1.5
+na: 0.01                     # 保留（IMU加速度噪声）
+ng: 0.01                     # 保留（IMU角速度噪声）
+nba: 0.0001                  # 保留（加速度偏置噪声）
+nbg: 0.0001                  # 保留（角速度偏置噪声）
+imu_init_num: 20             # 保留（IMU初始化帧数）
+near_search_num: 5           # 保留（近邻搜索数）
+ieskf_max_iter: 5            # 保留（迭代次数）
+gravity_align: true          # 保留（重力对齐）
+esti_il: false               # 保留（不估计雷达到IMU外参）
+# 雷达到IMU外参（保留你的实际标定值）
+r_il: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+t_il: [-0.011, -0.02329, 0.04412]
+lidar_cov_inv: 1000.0        # 保留（雷达协方差逆）
+
+# 4. 补充必要参数（保留你的配置）
+use_imu: true                # 启用IMU（FASTLIO2必须）
+use_lidar: true              # 启用雷达
+imu_rate: 200                # 禾赛IMU常见频率（根据实际调整）
+lidar_rate: 10               # 禾赛雷达常见频率（根据实际调整）
+
